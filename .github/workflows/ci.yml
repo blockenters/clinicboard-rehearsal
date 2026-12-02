@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 룰셋의 필수 체크 이름: "test"
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # prepare 단계에서 contracts를 빌드한다
+      - run: npm ci
+
+      - name: 테스트
+        run: npm test
+
+      - name: 백엔드 타입 검사
+        run: npm run typecheck -w backend
+
+      - name: 프론트엔드 빌드(타입 검사 포함)
+        run: npm run build -w frontend
