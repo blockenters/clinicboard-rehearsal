@@ -22,9 +22,13 @@ jobs:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      PR_DIR: ${{ runner.temp }}/pr-head
-      OUT_DIR: ${{ runner.temp }}/review
     steps:
+      # 잡 env에서는 runner 컨텍스트를 쓸 수 없어(워크플로 파일 오류) 첫 단계에서 경로를 정한다.
+      - name: 작업 경로 설정
+        run: |
+          echo "PR_DIR=${RUNNER_TEMP}/pr-head" >> "$GITHUB_ENV"
+          echo "OUT_DIR=${RUNNER_TEMP}/review" >> "$GITHUB_ENV"
+
       # 작업 디렉터리는 PR이 아니라 기본 브랜치(base) 사본이다.
       # 그래서 Claude가 읽는 CLAUDE.md(리뷰 기준)와 .claude/settings.json(훅·권한)은
       # PR이 고친 것이 아니라 이미 머지된 것이 쓰인다.
