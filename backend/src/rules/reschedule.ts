@@ -1,5 +1,6 @@
 // 예약 변경 규칙. 예약을 다른 시간으로 옮겨도 되는지 판단한다.
 // DB를 직접 보지 않는다. 필요한 값은 모두 인자로 받는다.
+import { PATIENT_REASONS, STAFF_REASONS, type ReasonCategory } from '@clinicboard/contracts'
 import { AppError } from '../common/errors'
 
 export const SLOT_MINUTES = 30
@@ -25,6 +26,18 @@ export interface RescheduleInput {
   hours: ClinicHours
   /** 옮기려는 시간에 그 의사의 다른 예약이 있는가 */
   slotTaken: boolean
+  /** 누가 옮기는가. 환자는 당일 변경이 막히고, 고를 수 있는 사유가 다르다. */
+  actor: ActorType
+  /** 변경 사유. 형식('기타'면 글 필수, 100자)은 계약(RescheduleReason)이 이미 검사했다. */
+  reason: { category: ReasonCategory; text?: string }
+}
+
+export type ActorType = '환자' | '직원'
+
+/** 행위자별로 고를 수 있는 사유 (docs/요구_예약변경.md) */
+export const ALLOWED_REASONS: Record<ActorType, readonly ReasonCategory[]> = {
+  환자: PATIENT_REASONS,
+  직원: STAFF_REASONS,
 }
 
 export function toMinutes(time: string): number {
@@ -58,10 +71,17 @@ export function inHours(time: string, hours: ClinicHours): boolean {
 
 /** 옮길 수 없으면 이유를 담아 던진다. 옮길 수 있으면 아무것도 돌려주지 않는다. */
 export function checkReschedule(input: RescheduleInput): void {
-  const { appointment, target, now, hours, slotTaken } = input
+  const { appointment, target, now, hours, slotTaken, actor, reason } = input
 
   if (appointment.status !== '예약됨') {
     throw new AppError(422, 'NOT_ACTIVE', `${appointment.status} 상태의 예약은 변경할 수 없습니다.`)
+  }
+  // 당일 제한을 사유 검사보다 먼저 본다. 환자에게는 "왜 안 되는지와 어떻게 하면 되는지"가 더 중요하다.
+  if (actor === '환자' && daysBetween(now, toDate(appointment.date, '00:00')) === 0) {
+    throw new AppError(422, 'SAME_DAY', '진료 당일에는 예약을 변경할 수 없습니다. 변경이 필요하면 의원에 전화해 주세요.')
+  }
+  if (!ALLOWED_REASONS[actor].includes(reason.category)) {
+    throw new AppError(422, 'REASON_NOT_ALLOWED', `'${reason.category}'은(는) 고를 수 없는 변경 사유입니다.`)
   }
   if (
     target.doctorId === appointment.doctorId &&

@@ -35,9 +35,21 @@ CREATE TABLE appointment_changes (
   id INTEGER PRIMARY KEY AUTOINCREMENT, appointment_id TEXT NOT NULL REFERENCES appointments(id),
   from_doctor_id TEXT NOT NULL, from_date TEXT NOT NULL, from_time TEXT NOT NULL,
   to_doctor_id TEXT NOT NULL, to_date TEXT NOT NULL, to_time TEXT NOT NULL,
-  actor_type TEXT NOT NULL, actor_id TEXT NOT NULL, at TEXT NOT NULL
+  actor_type TEXT NOT NULL, actor_id TEXT NOT NULL, at TEXT NOT NULL,
+  reason_category TEXT, reason_text TEXT
 );
 `
+
+/**
+ * 사유 열이 생기기 전에 만든 DB 파일에 사유 열을 더한다.
+ * 열은 NULL을 허용하므로 예전 이력은 사유가 NULL(직원 화면의 "기록 없음")로 남는다.
+ */
+export function migrate(db: Db): Db {
+  const cols = (db.prepare('PRAGMA table_info(appointment_changes)').all() as { name: string }[]).map((c) => c.name)
+  if (!cols.includes('reason_category')) db.exec('ALTER TABLE appointment_changes ADD COLUMN reason_category TEXT')
+  if (!cols.includes('reason_text')) db.exec('ALTER TABLE appointment_changes ADD COLUMN reason_text TEXT')
+  return db
+}
 
 export interface Seed {
   clinics: Record<string, unknown>[]
@@ -87,5 +99,5 @@ export function resetDb(): Db {
 
 /** 서버가 쓰는 DB. 파일이 없으면 처음 상태로 만든다. */
 export function openDb(): Db {
-  return existsSync(DB_PATH) ? new DatabaseSync(DB_PATH) : resetDb()
+  return existsSync(DB_PATH) ? migrate(new DatabaseSync(DB_PATH)) : resetDb()
 }

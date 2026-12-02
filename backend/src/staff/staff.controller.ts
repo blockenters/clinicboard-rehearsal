@@ -55,7 +55,7 @@ export class StaffController {
   @UseGuards(StaffGuard)
   detail(@CurrentSession() s: StaffSession, @Param('id') id: string) {
     const appointment = this.appointments.getAppointment(s.clinicId, id)
-    return { appointment, changes: this.appointments.listChanges(appointment.id) }
+    return { appointment, changes: this.appointments.listChanges(s.clinicId, appointment.id) }
   }
 
   @Post('appointments/:id/reschedule')
@@ -66,7 +66,8 @@ export class StaffController {
     @Param('id') id: string,
     @Body(new ZodPipe(RescheduleRequest)) body: RescheduleRequest,
   ) {
-    return this.appointments.reschedule(s.clinicId, id, body, { type: '직원', id: s.staffId }, now())
+    const target = { doctorId: body.doctorId, date: body.date, time: body.time }
+    return this.appointments.reschedule(s.clinicId, id, target, body.reason, { type: '직원', id: s.staffId }, now())
   }
 
   @Get('slots')
