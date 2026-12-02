@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+reports/
+.stryker-tmp/
+.DS_Store
+*.local
+.env
+# 환자 원본 데이터와 그것으로 만든 실습 DB. 실습 파일(zip)로만 주고 git에는 넣지 않는다
+data/seed/
+backend/var/
+# 내부용 파일
+scripts/_*
+_*.md
+_chapters/

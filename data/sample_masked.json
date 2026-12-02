@@ -1,0 +1,257 @@
+{
+ "설명": "자료의 모양을 보기 위한 표본. 이름, 생년월일, 전화번호를 가렸다.",
+ "patients": [
+  {
+   "id": "P1001",
+   "clinic_id": "C1",
+   "name": "오*진",
+   "birth_date": "1982-**-**",
+   "phone": "010-****-3466"
+  },
+  {
+   "id": "P1002",
+   "clinic_id": "C1",
+   "name": "한*희",
+   "birth_date": "1958-**-**",
+   "phone": "010-****-7802"
+  },
+  {
+   "id": "P1003",
+   "clinic_id": "C1",
+   "name": "임*지",
+   "birth_date": "1988-**-**",
+   "phone": "010-****-1048"
+  },
+  {
+   "id": "P1004",
+   "clinic_id": "C1",
+   "name": "임*연",
+   "birth_date": "1960-**-**",
+   "phone": "010-****-6789"
+  },
+  {
+   "id": "P1005",
+   "clinic_id": "C1",
+   "name": "황*진",
+   "birth_date": "1971-**-**",
+   "phone": "010-****-0441"
+  },
+  {
+   "id": "P1006",
+   "clinic_id": "C1",
+   "name": "서*현",
+   "birth_date": "1946-**-**",
+   "phone": "010-****-6695"
+  },
+  {
+   "id": "P1007",
+   "clinic_id": "C1",
+   "name": "권*진",
+   "birth_date": "2006-**-**",
+   "phone": "010-****-3421"
+  },
+  {
+   "id": "P1008",
+   "clinic_id": "C1",
+   "name": "윤*현",
+   "birth_date": "1958-**-**",
+   "phone": "010-****-8444"
+  },
+  {
+   "id": "P1009",
+   "clinic_id": "C1",
+   "name": "임*율",
+   "birth_date": "1954-**-**",
+   "phone": "010-****-9607"
+  },
+  {
+   "id": "P1010",
+   "clinic_id": "C1",
+   "name": "최*율",
+   "birth_date": "1996-**-**",
+   "phone": "010-****-5528"
+  }
+ ],
+ "appointments": [
+  {
+   "id": "A00004",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D11",
+   "date": "2027-02-22",
+   "time": "09:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00018",
+   "clinic_id": "C1",
+   "patient_id": "P1010",
+   "doctor_id": "D11",
+   "date": "2027-02-22",
+   "time": "11:30",
+   "status": "취소"
+  },
+  {
+   "id": "A00049",
+   "clinic_id": "C1",
+   "patient_id": "P1001",
+   "doctor_id": "D11",
+   "date": "2027-02-22",
+   "time": "16:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00070",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D12",
+   "date": "2027-02-23",
+   "time": "09:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00081",
+   "clinic_id": "C1",
+   "patient_id": "P1004",
+   "doctor_id": "D12",
+   "date": "2027-02-23",
+   "time": "10:30",
+   "status": "미방문"
+  },
+  {
+   "id": "A00134",
+   "clinic_id": "C1",
+   "patient_id": "P1008",
+   "doctor_id": "D11",
+   "date": "2027-02-24",
+   "time": "09:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00136",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D11",
+   "date": "2027-02-24",
+   "time": "10:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00146",
+   "clinic_id": "C1",
+   "patient_id": "P1001",
+   "doctor_id": "D11",
+   "date": "2027-02-24",
+   "time": "11:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00161",
+   "clinic_id": "C1",
+   "patient_id": "P1004",
+   "doctor_id": "D12",
+   "date": "2027-02-24",
+   "time": "14:00",
+   "status": "취소"
+  },
+  {
+   "id": "A00168",
+   "clinic_id": "C1",
+   "patient_id": "P1010",
+   "doctor_id": "D12",
+   "date": "2027-02-24",
+   "time": "15:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00204",
+   "clinic_id": "C1",
+   "patient_id": "P1008",
+   "doctor_id": "D12",
+   "date": "2027-02-25",
+   "time": "10:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00214",
+   "clinic_id": "C1",
+   "patient_id": "P1007",
+   "doctor_id": "D12",
+   "date": "2027-02-25",
+   "time": "12:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00230",
+   "clinic_id": "C1",
+   "patient_id": "P1010",
+   "doctor_id": "D11",
+   "date": "2027-02-25",
+   "time": "15:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00241",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D11",
+   "date": "2027-02-25",
+   "time": "16:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00280",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D12",
+   "date": "2027-02-26",
+   "time": "11:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00319",
+   "clinic_id": "C1",
+   "patient_id": "P1002",
+   "doctor_id": "D11",
+   "date": "2027-02-26",
+   "time": "17:30",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00328",
+   "clinic_id": "C1",
+   "patient_id": "P1004",
+   "doctor_id": "D11",
+   "date": "2027-03-01",
+   "time": "09:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00389",
+   "clinic_id": "C1",
+   "patient_id": "P1003",
+   "doctor_id": "D12",
+   "date": "2027-03-01",
+   "time": "16:30",
+   "status": "미방문"
+  },
+  {
+   "id": "A00429",
+   "clinic_id": "C1",
+   "patient_id": "P1008",
+   "doctor_id": "D12",
+   "date": "2027-03-02",
+   "time": "12:00",
+   "status": "진료완료"
+  },
+  {
+   "id": "A00434",
+   "clinic_id": "C1",
+   "patient_id": "P1002",
+   "doctor_id": "D12",
+   "date": "2027-03-02",
+   "time": "12:30",
+   "status": "진료완료"
+  }
+ ]
+}

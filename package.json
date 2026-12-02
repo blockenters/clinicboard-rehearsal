@@ -1,0 +1,23 @@
+{
+  "name": "clinicboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "클리닉보드: 병·의원용 예약 관리 서비스 (실습용 가상 서비스)",
+  "workspaces": [
+    "contracts",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "prepare": "npm run build -w contracts",
+    "dev": "npm run build -w contracts && concurrently -n contracts,api,web -c gray,blue,green \"npm run dev -w contracts\" \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "test": "npm run build -w contracts && npm test -w backend && npm test -w frontend",
+    "db:reset": "npm run db:reset -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

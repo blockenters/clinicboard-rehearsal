@@ -1,0 +1,137 @@
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("/fonts/Pretendard-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 500; src: url("/fonts/Pretendard-Medium.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 700; src: url("/fonts/Pretendard-Bold.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #1c2330;
+  --sub: #5b6577;
+  --faint: #8d96a6;
+  --line: #d9dee7;
+  --line-soft: #e9ecf2;
+  --ground: #f4f6f9;
+  --paper: #fff;
+  --blue: #2450b8;
+  --blue-deep: #18357d;
+  --blue-wash: #eaf0fc;
+  --green: #1c6b45;
+  --green-wash: #e6f3ec;
+  --red: #b3261e;
+  --red-wash: #fbeceb;
+  --amber: #8a5a00;
+  --amber-wash: #fbf2dc;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Pretendard", system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: var(--ink); background: var(--ground); }
+h1, h2, p, dl, dd { margin: 0; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--sub); }
+.hint { color: var(--faint); font-size: 13px; }
+.right { text-align: right; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+input, select { font: inherit; color: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--sub); }
+label input, label select { display: block; width: 100%; margin-top: 4px; font-weight: 400; color: var(--ink); }
+
+.btn { display: inline-block; font: inherit; font-weight: 600; padding: 8px 16px; border: 1px solid var(--blue); border-radius: 4px; background: var(--blue); color: #fff; cursor: pointer; }
+.btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); text-decoration: none; }
+.btn:disabled { background: var(--line); border-color: var(--line); color: var(--faint); cursor: default; }
+.btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 500; }
+.btn.ghost:hover { border-color: var(--faint); }
+button.link { font: inherit; border: 0; padding: 0; background: none; color: var(--sub); cursor: pointer; text-decoration: underline; }
+
+.alert { padding: 10px 14px; border-radius: 4px; border: 1px solid; margin-bottom: 14px; font-weight: 500; }
+.alert.ok { background: var(--green-wash); border-color: #b7dcc6; color: var(--green); }
+.alert.error { background: var(--red-wash); border-color: #ecc0bc; color: var(--red); }
+
+.tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 13px; font-weight: 600; }
+.tag.live { background: var(--blue-wash); color: var(--blue-deep); }
+.tag.done { background: var(--ground); color: var(--sub); }
+.tag.cancel { background: var(--red-wash); color: var(--red); }
+.tag.noshow { background: var(--amber-wash); color: var(--amber); }
+
+.brand { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: var(--blue-deep); }
+
+/* 표 */
+.grid { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+.grid th { text-align: left; font-size: 13px; font-weight: 600; color: var(--sub); background: var(--ground); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.grid td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); }
+.grid tr:last-child td { border-bottom: 0; }
+.grid tr.dim td { color: var(--faint); }
+.grid .empty { text-align: center; color: var(--sub); padding: 28px; }
+
+/* 시간 고르기 */
+.slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+.slot { font: inherit; font-variant-numeric: tabular-nums; width: 68px; padding: 7px 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); cursor: pointer; }
+.slot:hover { border-color: var(--blue); }
+.slot.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+
+.kv { display: grid; grid-template-columns: 84px 1fr; row-gap: 6px; margin-bottom: 18px; }
+.kv dt { color: var(--sub); }
+
+/* 첫 화면 */
+.landing header { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.landing main { max-width: 860px; margin: 0 auto; padding: 64px 24px; }
+.landing h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; margin-bottom: 36px; }
+.landing .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.landing section { background: var(--paper); border: 1px solid var(--line); padding: 24px; }
+.landing h2 { font-size: 17px; margin-bottom: 6px; }
+.landing section p { color: var(--sub); margin-bottom: 14px; }
+.landing ul { margin: 0; padding: 0; list-style: none; }
+.landing li { padding: 3px 0; }
+.landing .note { margin-top: 28px; color: var(--faint); font-size: 13px; }
+
+/* 직원 로그인 */
+.login { width: 360px; margin: 12vh auto 0; padding: 32px; background: var(--paper); border: 1px solid var(--line); }
+.login h1 { font-size: 20px; margin: 6px 0 20px; }
+.login label { margin-bottom: 12px; }
+.login .btn { width: 100%; margin: 6px 0 14px; }
+
+/* 직원 화면 */
+.topbar { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 24px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar .clinic { font-weight: 600; padding-left: 20px; border-left: 1px solid var(--line); }
+.topbar nav { display: flex; gap: 4px; margin-right: auto; }
+.topbar nav a { padding: 6px 12px; border-radius: 4px; color: var(--sub); font-weight: 500; }
+.topbar nav a:hover { background: var(--ground); text-decoration: none; }
+.topbar nav a.active { background: var(--blue-wash); color: var(--blue-deep); font-weight: 600; }
+.topbar .who { color: var(--sub); font-size: 14px; }
+.staff main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+.toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.toolbar h1 { font-size: 20px; letter-spacing: -0.02em; margin: 0 8px; }
+.toolbar .count { margin-left: auto; color: var(--sub); }
+.toolbar .count b { color: var(--ink); font-size: 18px; }
+.toolbar .search { display: flex; gap: 6px; margin-left: auto; }
+.toolbar .search input { width: 300px; }
+.cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+.panel { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+.panel h2 { font-size: 15px; margin-bottom: 12px; }
+.panel .grid { margin-top: -4px; }
+.panel .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+/* 환자 화면 */
+.patient header { display: flex; justify-content: space-between; align-items: baseline; max-width: 560px; margin: 0 auto; padding: 28px 20px 16px; }
+.patient header strong { font-size: 20px; letter-spacing: -0.02em; }
+.patient header span { color: var(--sub); }
+.patient main { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+.patient footer { max-width: 560px; margin: 0 auto; padding: 18px 20px 40px; color: var(--faint); font-size: 13px; }
+.card { background: var(--paper); border: 1px solid var(--line); padding: 28px; }
+.card h1 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.card h2 { font-size: 15px; margin: 26px 0 10px; }
+.card > label { margin: 14px 0; }
+.card > .btn { width: 100%; margin: 6px 0 12px; }
+.card .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.appt { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.appt b { display: block; font-size: 17px; }
+.appt span { color: var(--sub); }
+.appt b span { color: var(--blue-deep); }
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .landing .two, .cols { grid-template-columns: 1fr; }
+  .landing header { padding: 14px 20px; }
+  .toolbar { flex-wrap: wrap; }
+}
