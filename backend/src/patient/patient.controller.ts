@@ -65,6 +65,6 @@ export class PatientController {
   ) {
     // 환자는 의사를 바꾸지 못한다. 날짜와 시간만 옮긴다.
     const target = { date: body.date, time: body.time }
-    return this.appointments.reschedule(s.clinicId, id, target, { type: '환자', id: s.patientId }, now())
+    return this.appointments.reschedule(s.clinicId, id, target, body.reason, { type: '환자', id: s.patientId }, now())
   }
 }
