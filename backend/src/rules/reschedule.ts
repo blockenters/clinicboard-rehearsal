@@ -78,7 +78,7 @@ export function checkReschedule(input: RescheduleInput): void {
   }
   // 당일 제한을 사유 검사보다 먼저 본다. 환자에게는 "왜 안 되는지와 어떻게 하면 되는지"가 더 중요하다.
   if (actor === '환자' && daysBetween(now, toDate(appointment.date, '00:00')) === 0) {
-    throw new AppError(422, 'SAME_DAY', '진료 당일에는 예약을 변경할 수 없습니다. 변경이 필요하면 의원에 전화해 주세요.')
+    throw new AppError(422, 'SAME_DAY', '진료 당일에는 앱에서 예약 시간을 바꿀 수 없습니다. 의원으로 전화해 주세요.')
   }
   if (!ALLOWED_REASONS[actor].includes(reason.category)) {
     throw new AppError(422, 'REASON_NOT_ALLOWED', `'${reason.category}'은(는) 고를 수 없는 변경 사유입니다.`)
