@@ -36,7 +36,7 @@ describe('직원 API', () => {
 
   it('예약을 다른 시간으로 옮긴다', async () => {
     const { agent } = await staffAgent()
-    const res = await agent.post('/api/staff/appointments/A1/reschedule').send({ date: '2027-03-11', time: '15:00' }).expect(200)
+    const res = await agent.post('/api/staff/appointments/A1/reschedule').send({ date: '2027-03-11', time: '15:00', reason: { category: '환자 전화 요청' } }).expect(200)
     expect(res.body.time).toBe('15:00')
     const detail = await agent.get('/api/staff/appointments/A1').expect(200)
     expect(detail.body.changes).toHaveLength(1)
@@ -44,7 +44,7 @@ describe('직원 API', () => {
 
   it('이미 예약이 있는 시간으로는 옮기지 못한다', async () => {
     const { agent } = await staffAgent()
-    await agent.post('/api/staff/appointments/A1/reschedule').send({ date: '2027-03-10', time: '11:00' }).expect(422)
+    await agent.post('/api/staff/appointments/A1/reschedule').send({ date: '2027-03-10', time: '11:00', reason: { category: '환자 전화 요청' } }).expect(422)
   })
 
   it('다른 의원의 예약은 보이지 않는다', async () => {
@@ -79,12 +79,12 @@ describe('환자 API', () => {
 
   it('내 예약을 다른 시간으로 옮긴다', async () => {
     const { agent } = await patientAgent()
-    await agent.post('/api/patient/appointments/A1/reschedule').send({ date: '2027-03-11', time: '15:00' }).expect(200)
+    await agent.post('/api/patient/appointments/A1/reschedule').send({ date: '2027-03-11', time: '15:00', reason: { category: '개인 일정' } }).expect(200)
   })
 
   it('남의 예약은 옮기지 못한다', async () => {
     const { agent } = await patientAgent()
-    await agent.post('/api/patient/appointments/A2/reschedule').send({ date: '2027-03-11', time: '15:00' }).expect(404)
+    await agent.post('/api/patient/appointments/A2/reschedule').send({ date: '2027-03-11', time: '15:00', reason: { category: '개인 일정' } }).expect(404)
   })
 })
 

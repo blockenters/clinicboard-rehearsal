@@ -22,13 +22,60 @@ export const Appointment = z.object({
 })
 export type Appointment = z.infer<typeof Appointment>
 
-/** 예약 변경 요청 */
+/** 환자가 고를 수 있는 변경 사유 (docs/요구_예약변경.md) */
+export const PATIENT_REASONS = ['개인 일정', '증상 변화', '기타'] as const
+/** 직원이 고를 수 있는 변경 사유 (docs/요구_예약변경.md) */
+export const STAFF_REASONS = ['환자 전화 요청', '의사 일정', '기타'] as const
+/** '기타'를 골랐을 때 직접 쓰는 사유의 최대 글자 수 (앞뒤 공백을 뺀 길이) */
+export const REASON_TEXT_MAX = 100
+
+export const ReasonCategory = z.enum(['개인 일정', '증상 변화', '환자 전화 요청', '의사 일정', '기타'])
+export type ReasonCategory = z.infer<typeof ReasonCategory>
+
+/**
+ * 예약 변경 사유. 목록에서 고르고, '기타'면 text에 직접 쓴다.
+ * 누가 어느 사유를 고를 수 있는지는 업무 규칙(backend/src/rules)이 판단한다.
+ */
+export const RescheduleReason = z
+  .object({
+    category: ReasonCategory,
+    text: z.string().optional(),
+  })
+  .refine((r) => r.category !== '기타' || (r.text ?? '').trim().length > 0, {
+    message: "'기타'를 고르면 사유를 직접 써 주세요.",
+    path: ['text'],
+  })
+  .refine((r) => (r.text ?? '').trim().length <= REASON_TEXT_MAX, {
+    message: `사유는 ${REASON_TEXT_MAX}자까지 쓸 수 있습니다.`,
+    path: ['text'],
+  })
+export type RescheduleReason = z.infer<typeof RescheduleReason>
+
+/** 예약 변경 요청. 사유는 환자·직원 모두 반드시 보낸다. doctorId는 직원만 쓴다. */
 export const RescheduleRequest = z.object({
   doctorId: z.string().optional(),
   date,
   time,
+  reason: RescheduleReason,
 })
 export type RescheduleRequest = z.infer<typeof RescheduleRequest>
+
+/** 예약 변경이 업무 규칙에 걸렸을 때의 오류 code (HTTP 422). 형식 오류는 BAD_REQUEST(400)이다. */
+export const RescheduleErrorCode = z.enum([
+  'NOT_ACTIVE',
+  'SAME_SLOT',
+  'CLOSED_DAY',
+  'NOT_ON_SLOT',
+  'OUT_OF_HOURS',
+  'PAST_TIME',
+  'TOO_FAR',
+  'SLOT_TAKEN',
+  /** 환자가 진료일이 오늘인 예약을 옮기려 함 */
+  'SAME_DAY',
+  /** 행위자가 고를 수 없는 사유 (예: 환자가 '의사 일정') */
+  'REASON_NOT_ALLOWED',
+])
+export type RescheduleErrorCode = z.infer<typeof RescheduleErrorCode>
 
 /** 예약 변경 이력 한 줄 */
 export const AppointmentChange = z.object({
@@ -40,6 +87,8 @@ export const AppointmentChange = z.object({
   actorType: z.enum(['환자', '직원']),
   actorName: z.string(),
   at: z.string(),
+  /** 사유 기능 이전의 이력은 null (직원 화면에 "기록 없음") */
+  reason: RescheduleReason.nullable(),
 })
 export type AppointmentChange = z.infer<typeof AppointmentChange>
 

@@ -11,6 +11,8 @@ function input(change: Partial<RescheduleInput> = {}): RescheduleInput {
     now: NOW,
     hours,
     slotTaken: false,
+    actor: '직원',
+    reason: { category: '환자 전화 요청' },
     ...change,
   }
 }
