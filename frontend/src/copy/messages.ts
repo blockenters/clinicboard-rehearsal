@@ -1,4 +1,5 @@
 // 화면에 나오는 안내 문구를 모아 둔 곳. 문구를 고칠 때는 이 파일만 고친다.
+import type { RescheduleReason } from '@clinicboard/contracts'
 
 export const messages = {
   landing: {
@@ -26,6 +27,17 @@ export const messages = {
     rescheduled: '예약 시간을 바꿨습니다.',
     callClinic: (phone: string) => `전화로 문의해 주세요. ${phone}`,
   },
+  reason: {
+    label: '변경 사유',
+    placeholder: '사유를 고르세요',
+    textLabel: '사유 직접 쓰기',
+    textPlaceholder: '예약을 바꾸는 사유를 적어 주세요.',
+    count: (len: number, max: number) => `${len} / ${max}자`,
+    textRequired: "'기타'를 고르면 사유를 직접 써 주세요.",
+    textTooLong: (max: number) => `사유는 ${max}자까지 쓸 수 있습니다.`,
+    historyHeader: '사유',
+    none: '기록 없음',
+  },
 } as const
 
 /** 서버가 돌려준 오류 코드에 맞는 안내 문구. 없는 코드는 서버가 준 문장을 그대로 쓴다. */
@@ -35,8 +47,18 @@ const byCode: Record<string, string> = {
   NOT_VERIFIED: '입력한 정보와 맞는 예약을 찾지 못했습니다. 이름, 생년월일, 전화번호를 확인해 주세요.',
   SLOT_TAKEN: '방금 다른 예약이 들어온 시간입니다. 다른 시간을 골라 주세요.',
   PAST_TIME: '지난 시간으로는 옮길 수 없습니다.',
+  SAME_DAY: '진료 당일에는 화면에서 예약을 바꿀 수 없습니다. 의원에 전화해 주시면 바꿔 드립니다.',
+  REASON_NOT_ALLOWED: '고를 수 없는 변경 사유입니다. 목록에 있는 사유를 골라 주세요.',
 }
 
 export function errorMessage(code: string, serverMessage: string): string {
   return byCode[code] ?? (serverMessage || '요청을 처리하지 못했습니다. 잠시 뒤에 다시 해 주세요.')
+}
+
+/** 직원 화면 변경 이력에 보여 줄 사유. 사유 기능 이전의 이력(null)은 "기록 없음", '기타'는 직접 쓴 사유를 보여 준다. */
+export function reasonLabel(reason: RescheduleReason | null): string {
+  if (!reason) return messages.reason.none
+  const text = reason.text?.trim()
+  if (reason.category === '기타') return text ? `기타: ${text}` : '기타'
+  return reason.category
 }

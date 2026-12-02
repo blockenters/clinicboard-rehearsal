@@ -1,9 +1,11 @@
-import type { Appointment, AppointmentChange } from '@clinicboard/contracts'
+import { STAFF_REASONS, type Appointment, type AppointmentChange, type RescheduleRequest } from '@clinicboard/contracts'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError, post, useLoad } from '../api.ts'
-import { errorMessage, messages } from '../copy/messages.ts'
+import { errorMessage, messages, reasonLabel } from '../copy/messages.ts'
 import { kdate, kdateLong, STATUS_CLASS } from '../format.ts'
+import { emptyReason, toReason, type ReasonDraft } from '../reason.ts'
+import ReasonPicker from './ReasonPicker.tsx'
 import SlotPicker from './SlotPicker.tsx'
 import { useStaff } from './StaffLayout.tsx'
 
@@ -15,6 +17,8 @@ export default function StaffAppointment() {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+  const [reasonDraft, setReasonDraft] = useState<ReasonDraft>(emptyReason)
+  const reason = toReason(reasonDraft)
 
   const a = data?.appointment
   const pickedDoctor = doctorId || a?.doctorId || ''
@@ -22,10 +26,13 @@ export default function StaffAppointment() {
   if (!data || !a) return null
 
   async function submit() {
+    if (!reason) return
     try {
-      await post(`/api/staff/appointments/${id}/reschedule`, { doctorId: pickedDoctor, date, time })
+      const body: RescheduleRequest = { doctorId: pickedDoctor, date, time, reason }
+      await post(`/api/staff/appointments/${id}/reschedule`, body)
       setNotice({ kind: 'ok', text: messages.staff.rescheduled })
       setTime('')
+      setReasonDraft(emptyReason)
       reload()
       reloadSlots()
     } catch (err) {
@@ -54,7 +61,7 @@ export default function StaffAppointment() {
           <h2>변경 이력 {data.changes.length}건</h2>
           {data.changes.length > 0 && (
             <table className="grid">
-              <thead><tr><th>변경한 때</th><th>전</th><th>후</th><th>처리</th></tr></thead>
+              <thead><tr><th>변경한 때</th><th>전</th><th>후</th><th>처리</th><th>{messages.reason.historyHeader}</th></tr></thead>
               <tbody>
                 {data.changes.map((c) => (
                   <tr key={c.id}>
@@ -62,6 +69,7 @@ export default function StaffAppointment() {
                     <td>{kdate(c.fromDate)} <span className="num">{c.fromTime}</span></td>
                     <td>{kdate(c.toDate)} <span className="num">{c.toTime}</span></td>
                     <td>{c.actorType} {c.actorName}</td>
+                    <td className={c.reason ? undefined : 'muted'}>{reasonLabel(c.reason)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -88,7 +96,8 @@ export default function StaffAppointment() {
               {!date && <p className="muted">{messages.staff.pickSlot}</p>}
               {date && slots && slots.length === 0 && <p className="muted">{messages.staff.noSlots}</p>}
               {date && slots && slots.length > 0 && <SlotPicker slots={slots} value={time} onPick={setTime} />}
-              <button className="btn" type="button" disabled={!time} onClick={submit}>
+              <ReasonPicker options={STAFF_REASONS} value={reasonDraft} onChange={setReasonDraft} />
+              <button className="btn" type="button" disabled={!time || !reason} onClick={submit}>
                 {time ? `${kdate(date)} ${time}으로 변경` : '변경'}
               </button>
             </>
