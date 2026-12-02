@@ -13,3 +13,5 @@ backend/var/
 scripts/_*
 _*.md
 _chapters/
+# Claude Code가 만드는 작업 사본
+.claude/worktrees/
